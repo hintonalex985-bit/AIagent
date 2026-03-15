@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI资讯聚合 - AI创业·融资·产品·趋势</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1>AI资讯聚合</h1>
+          <span class="tagline">创业 · 融资 · 产品 · 趋势</span>
+        </div>
+        <div class="header-actions">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索资讯..." />
+          </div>
+          <button id="refreshBtn" class="btn btn-primary" title="刷新数据">
+            ↻ 刷新
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stat-card">
+        <div class="stat-number" id="statTotal">-</div>
+        <div class="stat-label">总资讯</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statRecent">-</div>
+        <div class="stat-label">近7天</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statSources">-</div>
+        <div class="stat-label">数据源</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="statFunding">-</div>
+        <div class="stat-label">融资动态</div>
+      </div>
+    </section>
+
+    <!-- Category Filters -->
+    <nav class="category-nav">
+      <button class="cat-btn active" data-category="">全部</button>
+      <button class="cat-btn" data-category="startup">🚀 创业</button>
+      <button class="cat-btn" data-category="funding">💰 融资</button>
+      <button class="cat-btn" data-category="product">📦 产品</button>
+      <button class="cat-btn" data-category="trend">📈 趋势</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Article List -->
+      <div class="article-list" id="articleList">
+        <div class="loading" id="loading">加载中...</div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <h3>🔥 热门标签</h3>
+          <div class="tag-cloud" id="tagCloud"></div>
+        </div>
+        <div class="sidebar-section">
+          <h3>📡 数据源</h3>
+          <div class="source-list" id="sourceList"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+
+    <!-- Article Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="articleModal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>AI资讯聚合平台 &copy; 2026 | 数据来自公开渠道，仅供参考</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
